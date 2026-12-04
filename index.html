@@ -54,88 +54,200 @@
       background-repeat: no-repeat;
       font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Helvetica Neue", sans-serif;
       line-height: 1.6;
+      overflow-x: hidden;
     }
 
-    @media (min-width: 761px) {
+    @media (min-width: 1181px) {
       body {
         background-attachment: scroll, scroll, fixed;
       }
     }
 
-    .wrapper {
-      max-width: 1060px;
-      margin: min(6vh, 5rem) auto;
-      padding: 0 1rem;
+    /* ---------------------------------------------------------------
+       Desk scene. Everything on the desk is positioned in "scene units":
+       --x and --y are percentages of the desk width, --w is the item width
+       as a percentage of the desk width, --r is the tilt. That keeps the
+       whole desk in proportion at any screen width.
+       --------------------------------------------------------------- */
+    .desk {
+      --u: 1vw;
+      container-type: inline-size;
+      max-width: 1700px;
+      margin: 0 auto;
     }
 
-    /* Folder stack: blue folder behind the paper sheet, three tabs on the right edge */
-    .stack {
+    @supports (width: 1cqw) {
+      .desk {
+        --u: 1cqw;
+      }
+    }
+
+    .scene {
       position: relative;
-      padding-right: 9.75rem;
+      display: flow-root;
+      min-height: calc(var(--u) * 56.25);
+      padding-bottom: calc(var(--u) * 11);
     }
 
-    .stack::before {
-      content: "";
+    .items {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .item {
+      position: absolute;
+      left: calc(var(--x) * var(--u));
+      top: calc(var(--y) * var(--u));
+      width: calc(var(--w) * var(--u));
+      height: auto;
+      z-index: var(--z, 1);
+      transform: rotate(var(--r, 0deg));
+      pointer-events: auto;
+      box-shadow: 0 .35cqw .7cqw rgba(0, 0, 0, .42), 0 .08cqw .16cqw rgba(0, 0, 0, .35);
+      transition: transform .18s ease, filter .18s ease;
+    }
+
+    .item:hover {
+      z-index: 9;
+      transform: translateY(-.45cqw) rotate(var(--r, 0deg)) scale(1.02);
+      box-shadow: 0 .9cqw 1.2cqw rgba(0, 0, 0, .5), 0 .15cqw .3cqw rgba(0, 0, 0, .4);
+    }
+
+    /* Photos and clippings get a thin white print border; blueprints and cover art do not */
+    .item--photo {
+      border: .35cqw solid #f4f1e8;
+    }
+
+    .item--decor {
+      pointer-events: none;
+    }
+
+    .item--decor:hover {
+      transform: rotate(var(--r, 0deg));
+      z-index: var(--z, 1);
+    }
+
+    /* Sticky note made in CSS */
+    .sticky {
+      aspect-ratio: 1;
+      padding: 1.3cqw .9cqw;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: .5cqw;
+      background: linear-gradient(170deg, #fbe98f 0%, #f3d96b 100%);
+      color: #2b2b2b;
+      font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", "Chalkboard SE", cursive;
+      font-size: 1.55cqw;
+      line-height: 1.25;
+      text-align: left;
+      border: 0;
+      box-shadow: inset 0 -1.4cqw 1.6cqw -1cqw rgba(120, 90, 0, .25);
+    }
+
+    .sticky span {
+      display: block;
+      white-space: nowrap;
+    }
+
+    /* ---------------------------------------------------------------
+       Folder stack: the report sheet sits in a blue folder; three blue tabs
+       run down the right edge, labeled bottom to top: Appendix A, Appendix B,
+       Science Papers.
+       --------------------------------------------------------------- */
+    .stack {
+      --tabw: clamp(8.8rem, 12cqw, 12rem);
+      position: relative;
+      z-index: 10;
+      width: max(calc(var(--u) * 31), 22.5rem);
+      margin: calc(var(--u) * 13) 0 0 calc(var(--u) * 8.6);
+    }
+
+    .layer {
       position: absolute;
       z-index: 0;
-      top: 16px;
-      left: 12px;
-      right: 8rem;
-      bottom: -14px;
       border-radius: 10px;
-      background: linear-gradient(165deg, #a9d3f3 0%, #6aaee0 100%);
-      box-shadow: 0 24px 44px rgba(0, 0, 0, .5);
-      transform: rotate(1.1deg);
+      box-shadow: 0 1.4cqw 2.4cqw rgba(0, 0, 0, .4);
     }
 
-    .stack>.folder {
-      z-index: 1;
+    .layer--1 {
+      top: 1.5rem;
+      left: .9rem;
+      right: calc(var(--tabw) * -.5);
+      bottom: -1.6rem;
+      background: linear-gradient(165deg, #a9d3f3, #7db8e6);
+      transform: rotate(2.4deg);
+    }
+
+    .layer--2 {
+      top: .9rem;
+      left: .5rem;
+      right: calc(var(--tabw) * -.7);
+      bottom: -1.1rem;
+      background: linear-gradient(165deg, #6fb0e3, #4a9be0);
+      transform: rotate(1.4deg);
+    }
+
+    .layer--3 {
+      top: .3rem;
+      left: .2rem;
+      right: calc(var(--tabw) * -.88);
+      bottom: -.6rem;
+      background: linear-gradient(165deg, #4c9de0, #2f86d3);
+      transform: rotate(.5deg);
     }
 
     .tabs {
       position: absolute;
-      z-index: 0;
+      z-index: 1;
       top: 0;
-      right: 0;
+      right: calc(var(--tabw) * -1);
       bottom: 0;
-      width: 11.5rem;
-      list-style: none;
+      width: var(--tabw);
     }
 
     .tab {
       position: absolute;
-      right: 0;
-      width: 11rem;
-      min-height: 3.7rem;
+      left: 0;
+      width: 100%;
+      min-height: 3.5rem;
       display: flex;
       align-items: center;
-      padding: .5rem .9rem .5rem 1.6rem;
+      padding: .5rem .6rem .5rem .95rem;
       color: #fff;
       text-decoration: none;
       font-family: "Courier New", Courier, monospace;
       font-weight: 700;
-      font-size: .88rem;
-      letter-spacing: .05em;
-      line-height: 1.25;
-      border-radius: 0 12px 12px 0;
-      border: 1px solid rgba(10, 40, 80, .25);
+      font-size: clamp(.74rem, 1.05cqw, .9rem);
+      letter-spacing: .03em;
+      line-height: 1.2;
+      white-space: nowrap;
+      border-radius: 0 14px 14px 0;
+      border: 1px solid rgba(10, 40, 80, .3);
       border-left: none;
+      text-shadow: 0 1px 1px rgba(0, 30, 70, .45);
       box-shadow: 4px 6px 12px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .35);
       transition: transform .15s ease, filter .15s ease;
     }
 
+    /* DOM order is Appendix A, Appendix B, Science Papers. Visually they run bottom to top. */
     .tab:nth-child(1) {
-      top: 4rem;
+      top: 12.4rem;
+      width: 88%;
       background: linear-gradient(180deg, #2f86d3, #1f6cb5);
     }
 
     .tab:nth-child(2) {
-      top: 8.4rem;
+      top: 8rem;
+      width: 94%;
       background: linear-gradient(180deg, #4a9be0, #3084d0);
     }
 
     .tab:nth-child(3) {
-      top: 12.8rem;
+      top: 3.6rem;
+      width: 100%;
       background: linear-gradient(180deg, #6bb2ea, #4a9be0);
     }
 
@@ -150,13 +262,9 @@
       outline-offset: -6px;
     }
 
-    .tab[aria-current="page"] {
-      transform: translateX(10px);
-      box-shadow: 4px 6px 12px rgba(0, 0, 0, .35), inset 0 0 0 2px rgba(255, 255, 255, .7);
-    }
-
     .folder {
       position: relative;
+      z-index: 2;
       background: var(--paper);
       border: 1px solid rgba(0, 0, 0, .08);
       border-radius: 8px;
@@ -171,8 +279,8 @@
       position: absolute;
       top: 0;
       left: 0;
-      width: 220px;
-      height: 36px;
+      width: 160px;
+      height: 32px;
       background: linear-gradient(#dde6f2, #e7eef8);
       border-right: 1px solid rgba(0, 0, 0, .08);
       border-bottom: 1px solid rgba(0, 0, 0, .08);
@@ -182,10 +290,10 @@
 
     .clip {
       position: absolute;
-      right: 26px;
-      top: -14px;
-      width: 60px;
-      height: 48px;
+      right: 22px;
+      top: -12px;
+      width: 46px;
+      height: 38px;
       background:
         linear-gradient(#3a4a63, #1e2a44);
       border-radius: 6px 6px 2px 2px;
@@ -198,30 +306,30 @@
       position: absolute;
       left: 50%;
       transform: translateX(-50%);
-      width: 42px;
-      height: 18px;
+      width: 32px;
+      height: 14px;
       border: 2px solid #1b2741;
       border-top: none;
-      bottom: -16px;
+      bottom: -12px;
       border-radius: 0 0 20px 20px;
       background: transparent;
     }
 
     .holes {
       position: absolute;
-      left: 14px;
+      left: 12px;
       top: 0;
       bottom: 0;
-      width: 22px;
+      width: 20px;
       background: linear-gradient(90deg, transparent 0 60%, rgba(15, 40, 80, .08) 60% 100%);
     }
 
     .hole {
-      width: 12px;
-      height: 12px;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
       background: radial-gradient(circle at 30% 35%, #0b1a33 0 1px, #21324f 1px 2px, #0c1630 2px, #071226 3px);
-      margin: 60px 0 90px 4px;
+      margin: 52px 0 78px 4px;
       box-shadow:
         inset 0 1px 2px rgba(255, 255, 255, .15),
         0 2px 0 rgba(7, 22, 46, .35);
@@ -229,16 +337,17 @@
 
     .sheet {
       position: relative;
-      padding: 3.5rem 2.5rem 3rem 3.75rem;
+      padding: 2.6rem 1.7rem 3.1rem 3.2rem;
+      font-size: .92rem;
       background:
         linear-gradient(180deg, transparent 0 38px, rgba(20, 40, 90, .10) 38px 39px, transparent 39px) repeat-y,
-        linear-gradient(90deg, rgba(20, 100, 200, .55) 44px, transparent 44px) no-repeat;
+        linear-gradient(90deg, rgba(20, 100, 200, .55) 38px, transparent 38px) no-repeat;
       background-size: 100% 28px, 100% 100%;
     }
 
     .watermark {
       position: absolute;
-      inset: 12% 6%;
+      inset: 12% 4%;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -247,12 +356,12 @@
       transform: rotate(-14deg);
       opacity: .06;
       filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .25));
-      font: 900 clamp(3rem, 12vw, 9rem)/1 "Impact", "Anton", "Arial Black", system-ui, sans-serif;
+      font: 900 clamp(2.2rem, 4.6cqw, 4.6rem)/1 "Impact", "Anton", "Arial Black", system-ui, sans-serif;
       color: #2b6cb0;
     }
 
     .watermark span {
-      border: 8px solid currentColor;
+      border: 6px solid currentColor;
       padding: .2em .35em;
       letter-spacing: .06em;
     }
@@ -261,9 +370,10 @@
       display: inline-block;
       color: var(--stamp);
       border: 3px solid var(--stamp);
-      padding: .15em .5em;
+      padding: .1em .45em;
       font-family: "Courier New", Courier, monospace;
       font-weight: 700;
+      font-size: .85rem;
       letter-spacing: .25em;
       transform: rotate(-2deg);
       text-transform: uppercase;
@@ -290,7 +400,7 @@
       background: transparent;
       border: 2px solid var(--accent);
       color: var(--accent);
-      padding: .9rem 1.4rem;
+      padding: .75rem 1.2rem;
       text-decoration: none;
       font-weight: 700;
       letter-spacing: .06em;
@@ -351,31 +461,31 @@
     }
 
     h1 {
-      margin: 0 0 .25rem 0;
-      font: 700 clamp(1.8rem, 4vw, 2.6rem)/1.2 Georgia, "Times New Roman", serif;
+      margin: .35rem 0 .25rem 0;
+      font: 700 clamp(1.7rem, 2.4cqw + .6rem, 2.4rem)/1.2 Georgia, "Times New Roman", serif;
     }
 
     .sub {
       color: var(--muted);
-      margin: 0 0 1.4rem 0;
-      font-size: 0.95rem;
+      margin: 0 0 1.2rem 0;
+      font-size: 0.85rem;
     }
 
     hr {
       border: 0;
       height: 1px;
       background: linear-gradient(90deg, rgba(15, 40, 80, .25), transparent);
-      margin: 1.2rem 0 1.2rem;
+      margin: 1.1rem 0 1.1rem;
     }
 
     .meta {
       display: grid;
       gap: .75rem 1.25rem;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
     }
 
     .label {
-      font-size: .72rem;
+      font-size: .68rem;
       color: var(--muted);
       letter-spacing: .18em;
       text-transform: uppercase;
@@ -387,12 +497,12 @@
     }
 
     .footer {
-      margin-top: 2rem;
+      margin-top: 1.6rem;
       color: var(--muted);
-      font-size: .9rem;
+      font-size: .82rem;
       display: flex;
       justify-content: space-between;
-      gap: 1rem;
+      gap: .5rem 1rem;
       flex-wrap: wrap;
     }
 
@@ -417,36 +527,75 @@
       text-decoration: underline;
     }
 
+    .nav-links a:focus-visible {
+      outline: 3px dashed var(--accent);
+      outline-offset: 3px;
+    }
+
     .highlight-box {
       background: rgba(43, 108, 176, .08);
       border-left: 3px solid var(--accent);
-      padding: 1rem 1.25rem;
-      margin: 1.2rem 0;
-      font-size: .95rem;
+      padding: .85rem 1rem;
+      margin: 1.1rem 0;
+      font-size: .88rem;
     }
 
     .highlight-box strong {
       color: var(--accent);
     }
 
-    @media (max-width: 760px) {
-      .stack {
+    /* The sticky note that hangs off the bottom of the folder (desktop) */
+    .stack .item--anchored {
+      left: 5%;
+      top: 100%;
+      margin-top: -2.9rem;
+      width: calc(var(--u) * 11);
+      z-index: 12;
+    }
+
+    /* ---------------------------------------------------------------
+       Narrow screens: the folder goes first with its tabs in a row on top,
+       then the desk items follow in a tidy two-column pile.
+       --------------------------------------------------------------- */
+    @media (max-width: 1180px) {
+      .desk {
+        padding: 1rem .75rem 2.5rem;
+      }
+
+      .scene {
         display: flex;
-        flex-direction: column-reverse;
-        padding-right: 0;
+        flex-direction: column;
+        min-height: 0;
+        padding-bottom: 0;
       }
 
-      .stack::before {
-        right: 0;
-        left: 6px;
-        transform: rotate(.6deg);
+      .stack {
+        order: 1;
       }
 
-      /* Tabs move above the folder on narrow screens */
+      .items {
+        order: 2;
+      }
+
+      .stack {
+        width: auto;
+        max-width: 38rem;
+        margin: .5rem auto 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .layer {
+        display: none;
+      }
+
       .tabs {
         position: relative;
-        z-index: 2;
+        right: auto;
         width: auto;
+        bottom: auto;
+        top: auto;
+        z-index: 3;
         display: flex;
         gap: .35rem;
         margin: 0 .5rem -1px;
@@ -456,31 +605,75 @@
       .tab:nth-child(n) {
         position: relative;
         top: auto;
-        right: auto;
+        left: auto;
         flex: 1 1 0;
         width: auto;
-        min-height: 3rem;
-        padding: .4rem .35rem;
+        min-height: 3.1rem;
+        padding: .4rem .3rem;
         justify-content: center;
         text-align: center;
-        font-size: .68rem;
+        font-size: .72rem;
         letter-spacing: .02em;
-        border: 1px solid rgba(10, 40, 80, .25);
+        border: 1px solid rgba(10, 40, 80, .3);
         border-bottom: none;
         border-radius: 10px 10px 0 0;
         box-shadow: 0 -3px 8px rgba(0, 0, 0, .25), inset 0 1px 0 rgba(255, 255, 255, .35);
       }
 
       .tab:hover,
-      .tab:focus-visible,
-      .tab[aria-current="page"] {
+      .tab:focus-visible {
         transform: translateY(-4px);
+      }
+
+      .items {
+        position: static;
+        inset: auto;
+        max-width: 38rem;
+        margin: 2.2rem auto 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.4rem 1.2rem;
+        align-items: center;
+        justify-items: center;
+      }
+
+      .item,
+      .stack .item {
+        position: relative;
+        left: auto;
+        top: auto;
+        width: min(100%, var(--mw, 100%));
+        max-width: 100%;
+        z-index: auto;
+        box-shadow: 0 6px 8px rgba(0, 0, 0, .45);
+      }
+
+      .item:hover {
+        transform: translateY(-3px) rotate(var(--r, 0deg));
+        box-shadow: 0 10px 12px rgba(0, 0, 0, .5);
+      }
+
+      .item--photo {
+        border-width: 5px;
+      }
+
+      .sticky {
+        font-size: .95rem;
+        padding: .8rem .7rem;
+        gap: .3rem;
+      }
+
+      .stack .item--anchored {
+        order: 3;
+        align-self: flex-start;
+        margin: -1.4rem 0 .5rem 1rem;
+        width: 7.5rem;
       }
     }
 
     @media (max-width: 600px) {
       .sheet {
-        padding: 3rem 1.5rem 2rem 2.5rem;
+        padding: 2.4rem 1.2rem 2.2rem 2.4rem;
       }
 
       .btn-group {
@@ -493,12 +686,39 @@
       }
     }
 
+    @media (prefers-reduced-motion: reduce) {
+
+      .item,
+      .tab,
+      .btn,
+      .btn::before {
+        transition: none;
+      }
+
+      .item:hover {
+        transform: rotate(var(--r, 0deg));
+      }
+
+      .tab:hover,
+      .tab:focus-visible {
+        transform: none;
+      }
+    }
+
     @media print {
       body {
         background: #fff
       }
 
-      .wrapper {
+      .items,
+      .layer,
+      .tabs,
+      .stack .item--anchored {
+        display: none;
+      }
+
+      .stack {
+        width: auto;
         margin: 0;
       }
 
@@ -521,118 +741,155 @@
 
 <body>
 
-  <div class="wrapper">
+  <div class="desk">
+    <div class="scene">
+
+    <div class="items">
+      <!-- ===== Real images (from Chris) ===== -->
+      <img class="item item--photo item--print" style="--x:0.8;--y:4.5;--w:16;--r:-3deg;--z:1;--mw:9rem" src="images/desk/saucer-sketches.webp" alt="Line drawings of saucer profiles reported at Helleland, Norway; Cowichan, British Columbia; and near Rabat, Morocco" decoding="async" width="447" height="447">
+      <img class="item item--photo" style="--x:12.8;--y:2.2;--w:11.5;--r:-18deg;--z:5;--mw:8rem" src="images/desk/ufo-blurry.webp" alt="Blurry photo of an oval, saucer-like object in a blue sky" decoding="async" width="229" height="180">
+      <img class="item item--photo" style="--x:16.4;--y:7.2;--w:12.3;--r:1deg;--z:3;--mw:11rem" src="images/desk/saucer-photo.webp" alt="Grainy black-and-white side view of a dark, saucer-shaped object" decoding="async" width="760" height="277">
+      <img class="item " style="--x:29.8;--y:0.8;--w:14.6;--r:1.5deg;--z:1;--mw:10rem" src="images/desk/compass-schematic.webp" alt="Aged-parchment circular schematic of a saucer with paddle propellers, containment barrels and a gas-filled envelope" decoding="async" width="720" height="624">
+      <img class="item " style="--x:0.5;--y:19;--w:11;--r:-1.5deg;--z:1;--mw:9rem" src="images/desk/fbi-memo.webp" alt="Photocopy of an FBI office memorandum dated March 22, 1950, titled Flying Saucers, Information Concerning" decoding="async" width="569" height="745">
+      <img class="item item--decor" style="--x:-0.65;--y:34.3;--w:8.5;--r:-55deg;--z:4;--mw:9rem" src="images/desk/usb-stick.webp" alt="Black USB flash drive" decoding="async" width="308" height="94">
+      <img class="item " style="--x:0.4;--y:40.5;--w:10.5;--r:1.5deg;--z:2;--mw:9rem" src="images/desk/clipping-washington.webp" alt="Newspaper clipping: Flying Saucers Seen Over Washington For 2nd Time In 4 Days" decoding="async" width="433" height="537">
+
+      <!-- ===== Items from Chris's second batch ===== -->
+      <img class="item " style="--x:49.5;--y:0.3;--w:31;--r:0deg;--z:1;--mw:16rem" src="images/desk/reactor-blueprint.webp" alt="White-on-black technical sheet labeled Sport Model, side view, showing a reactor, reaction tower and emitters" decoding="async" width="1200" height="847">
+      <img class="item " style="--x:76.5;--y:0.5;--w:18.5;--r:2deg;--z:2;--mw:11rem" src="images/desk/hidden-cover.webp" alt="Book cover of Hidden in Plain Sight: Evidence of Exotic UFO Propulsion, by Chad Wanless and Professor Dave Palachik" decoding="async" width="496" height="731">
+      <img class="item " style="--x:68.8;--y:6.6;--w:14.8;--r:-1deg;--z:6;--mw:8.5rem" src="images/desk/ufology-cover.webp" alt="Book cover of UFOLOGY by James M. McCampbell, showing a house at night with lights in the sky" decoding="async" width="214" height="339">
+      <img class="item item--photo" style="--x:58;--y:19;--w:8.4;--r:0deg;--z:4;--mw:9rem" src="images/desk/sky-photo.webp" alt="Color photograph of a disc-shaped object in the clouds, captioned Provo, Utah, July 1966, pilot photograph" decoding="async" width="459" height="336">
+      <img class="item " style="--x:50.8;--y:27.8;--w:14.2;--r:-1.5deg;--z:5;--mw:11rem" src="images/desk/screen-schematic.webp" alt="Blue-on-black grid schematic of a reactor or plasma confinement setup, with a glowing core and handwritten notes" decoding="async" width="500" height="375">
+      <div class="item" role="img" aria-label="Hand-drawn pencil cutaway of a saucer, with seats in the cabin and handwritten annotations" style="--x:54.7;--y:29.3;--w:18.5;--r:3deg;--z:3;--mw:13rem;aspect-ratio:1080/754;background:url(images/desk/pencil-drawing.jpg) center / cover no-repeat"></div>
+      <div class="item" role="img" aria-label="Blue technical blueprint of a triangular craft labeled TR-3B, with a top view and a plan view showing the crew compartment, electromagnetic panels and a reactor" style="--x:72.3;--y:29.3;--w:25;--r:1deg;--z:4;--mw:14rem;aspect-ratio:736/748;background:url(images/desk/triangle-blueprint.jpg) center / cover no-repeat"></div>
+      <img class="item item--photo" style="--x:88.6;--y:32.2;--w:10.4;--r:6deg;--z:7;--mw:8rem" src="images/desk/green-lights.webp" alt="Dark photograph of two green glowing shapes" decoding="async" width="386" height="436">
+      <img class="item " style="--x:62.5;--y:44.9;--w:12;--r:0deg;--z:6;--mw:9rem" src="images/desk/reactor-cutaway.webp" alt="Color cutaway diagrams of two reactor vessels, labeled a and b, showing the core, steam generators and pressurizer" decoding="async" width="550" height="409">
+      <img class="item item--decor" style="--x:50.6;--y:15.9;--w:1.9;--r:16deg;--z:12;--mw:2.6rem" src="images/desk/pen.webp" alt="Green Pentel P205 mechanical pencil" decoding="async" width="53" height="563">
+
+      <img class="item " style="--x:49.5;--y:39.5;--w:11;--r:.5deg;--z:11;--mw:8rem" src="images/desk/sticky-emc2.webp" alt="Yellow sticky note with the formulas E equals m c squared and E equals m left-right-arrow c squared" decoding="async" width="462" height="489">
+    </div>
+
     <div class="stack">
-    <div class="folder">
-      <div class="clip" aria-hidden="true"></div>
-      <div class="holes" aria-hidden="true">
-        <div class="hole"></div>
-        <div class="hole"></div>
-        <div class="hole"></div>
-      </div>
+      <span class="layer layer--1" aria-hidden="true"></span>
+      <span class="layer layer--2" aria-hidden="true"></span>
+      <span class="layer layer--3" aria-hidden="true"></span>
 
-      <div class="sheet" role="main">
-        <div class="watermark" aria-hidden="true"><span>DECLASSIFIED</span></div>
+      <nav class="tabs" aria-label="Report sections">
+        <a class="tab" href="appendix-a.html" title="A detailed breakdown of the Blue Files 10 and 11 Reticulum vehicle.">Appendix A</a>
+        <a class="tab" href="appendix-b.html" title="The possible real-world application of some of this technology: the fusion reactor and the energy harvesting cells.">Appendix B</a>
+        <a class="tab" href="science-papers.html">Science Papers</a>
+      </nav>
 
-        <p class="type" style="margin:0 0 .25rem 0; letter-spacing:.18em;">INDEPENDENT RESEARCH — PUBLIC RELEASE</p>
-        <span class="stamp" aria-label="Declassified stamp">DECLASSIFIED</span>
-
-        <h1>BLUE FILES REPORT</h1>
-        <p class="sub type">
-          Subject: An Investigation into Flying Saucer Technology ·
-          Reference: <span class="type">BFR-01</span> · Status: Public Release
-        </p>
-
-        <hr />
-
-        <section>
-          <p>
-            This dossier consolidates 22 years of research into convergent UFO power and propulsion systems.
-            It presents technical analysis, historical documentation, witness accounts, and cross-referenced
-            physics from independent sources separated by decades and geography — all describing nearly
-            identical systems.
-          </p>
-        </section>
-
-        <div class="highlight-box">
-          <strong>Convergence:</strong> How independent sources, separated by decades, geography, and context,
-          describe nearly identical systems using different language, different levels of technical understanding,
-          and different frames of reference.
+      <div class="folder">
+        <div class="clip" aria-hidden="true"></div>
+        <div class="holes" aria-hidden="true">
+          <div class="hole"></div>
+          <div class="hole"></div>
+          <div class="hole"></div>
         </div>
 
-        <section class="btn-group">
-          <a class="btn" href="view-pdf.html" style="background: var(--accent); color: #fff;">
-            READ REPORT (PDF)
-          </a>
-        </section>
+        <div class="sheet" role="main">
+          <div class="watermark" aria-hidden="true"><span>DECLASSIFIED</span></div>
 
-        <p
-          style="margin-top: -1rem; margin-bottom: 2rem; font-size: 0.85rem; color: var(--muted); font-family: 'Courier New', Courier, monospace;">
-          Note: You can download the full original PDF from the viewer.
-        </p>
+          <p class="type" style="margin:0 0 .5rem 0; letter-spacing:.14em; font-size:.8rem;">INDEPENDENT RESEARCH — PUBLIC RELEASE</p>
+          <span class="stamp" aria-label="Declassified stamp">DECLASSIFIED</span>
 
-        <section class="meta">
-          <div>
-            <div class="label">Author</div>
-            <div class="value">Chris Bounds</div>
-          </div>
-          <div>
-            <div class="label">File ID</div>
-            <div class="value type">BF-RPT-001</div>
-          </div>
-          <div>
-            <div class="label">Release Status</div>
-            <div class="value">First Draft — Public Release</div>
-          </div>
-          <div>
-            <div class="label">Pages</div>
-            <div class="value">490</div>
-          </div>
-          <div>
-            <div class="label">Research Period</div>
-            <div class="value">22 Years</div>
-          </div>
-          <div>
-            <div class="label">Blue Files</div>
-            <div class="value">24 Investigations</div>
-          </div>
-        </section>
-
-        <hr />
-
-        <section>
-          <div class="label">Scope</div>
-          <p style="margin-top:.5rem">
-            Historical timelines from ancient Vimanas to modern UAP. Patent analysis. Field reports.
-            Propulsion hypotheses. Materials science. Power generation systems. Cross-referenced technical
-            data organized for systematic review.
+          <h1>BLUE FILES REPORT</h1>
+          <p class="sub type">
+            Subject: An Investigation into Flying Saucer Technology ·
+            Reference: <span class="type">BFR-01</span> · Status: Public Release
           </p>
-        </section>
 
-        <section style="margin-top:1.4rem">
-          <p class="type" style="letter-spacing:.12em; font-size:.85rem;">
-            NOTES: All content is drawn from public-domain sources; no classified material is included.
-            This draft contains all core information; professional illustrations for the final edition
-            are in development.
+          <hr />
+
+          <section>
+            <p>
+              This dossier consolidates 22 years of research into convergent UFO power and propulsion systems.
+              It presents technical analysis, historical documentation, witness accounts, and cross-referenced
+              physics from independent sources separated by decades and geography — all describing nearly
+              identical systems.
+            </p>
+          </section>
+
+          <div class="highlight-box">
+            <strong>Convergence:</strong> How independent sources, separated by decades, geography, and context,
+            describe nearly identical systems using different language, different levels of technical understanding,
+            and different frames of reference.
+          </div>
+
+          <section class="btn-group">
+            <a class="btn" href="view-pdf.html" style="background: var(--accent); color: #fff;">
+              READ REPORT (PDF)
+            </a>
+          </section>
+
+          <p
+            style="margin-top: -1rem; margin-bottom: 1.6rem; font-size: 0.8rem; color: var(--muted); font-family: 'Courier New', Courier, monospace;">
+            Note: You can download the full original PDF from the viewer.
           </p>
-        </section>
 
-        <nav class="nav-links">
-          <a href="about.html">About the Research</a>
-          <a href="contact.html">Contact</a>
-        </nav>
+          <section class="meta">
+            <div>
+              <div class="label">Author</div>
+              <div class="value">Chris Bounds</div>
+            </div>
+            <div>
+              <div class="label">File ID</div>
+              <div class="value type">BF-RPT-001</div>
+            </div>
+            <div>
+              <div class="label">Release Status</div>
+              <div class="value">First Draft — Public Release</div>
+            </div>
+            <div>
+              <div class="label">Pages</div>
+              <div class="value">490</div>
+            </div>
+            <div>
+              <div class="label">Research Period</div>
+              <div class="value">22 Years</div>
+            </div>
+            <div>
+              <div class="label">Blue Files</div>
+              <div class="value">24 Investigations</div>
+            </div>
+          </section>
 
-        <footer class="footer">
-          <div>© 2025 Chris Bounds — Blue Files Project</div>
-          <div class="type">Ref: BFR-01 · Rev 1.0 · Public</div>
-        </footer>
+          <hr />
+
+          <section>
+            <div class="label">Scope</div>
+            <p style="margin-top:.5rem">
+              Historical timelines from ancient Vimanas to modern UAP. Patent analysis. Field reports.
+              Propulsion hypotheses. Materials science. Power generation systems. Cross-referenced technical
+              data organized for systematic review.
+            </p>
+          </section>
+
+          <section style="margin-top:1.2rem">
+            <p class="type" style="letter-spacing:.1em; font-size:.78rem;">
+              NOTES: All content is drawn from public-domain sources; no classified material is included.
+              This draft contains all core information; professional illustrations for the final edition
+              are in development.
+            </p>
+          </section>
+
+          <nav class="nav-links">
+            <a href="about.html">About the Research</a>
+            <a href="contact.html">Contact</a>
+          </nav>
+
+          <footer class="footer">
+            <div>© 2025 Chris Bounds — Blue Files Project</div>
+            <div class="type">Ref: BFR-01 · Rev 1.0 · Public</div>
+          </footer>
+        </div>
       </div>
+
+      <!-- Yellow sticky note that hangs off the bottom of the folder -->
+      <img class="item item--anchored" style="--r:-3deg" src="images/desk/sticky-in-t.webp" alt="Yellow sticky note with the formula I sub n of t equals I sub zero times cosine of omega t plus n delta phi" width="476" height="524" decoding="async">
     </div>
-    <nav class="tabs" aria-label="Report sections">
-      <a class="tab" href="appendix-a.html" title="A detailed breakdown of the Blue Files 10 and 11 Reticulum vehicle.">Appendix A</a>
-      <a class="tab" href="appendix-b.html" title="The possible real-world application of some of this technology: the fusion reactor and the energy harvesting cells.">Appendix B</a>
-      <a class="tab" href="science-papers.html">Science papers</a>
-    </nav>
+
     </div>
   </div>
 
