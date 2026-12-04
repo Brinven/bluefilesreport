@@ -155,3 +155,17 @@ git commit -m "Description of changes"
 git push origin main
 # Cloudflare auto-deploys within ~1 minute
 ```
+
+---
+
+## Webmaster log
+
+Entries below record work done after the original handoff. Dates are America/Chicago.
+
+### 2026-12-03
+
+- **PR #1** (https://github.com/Brinven/bluefilesreport/pull/1): test PR to confirm Cloudflare Pages PR previews work (about.html heading tweak). Previews confirmed. Closed unmerged; branch `webmaster/about-text-tweak` deleted.
+- **PR #2** (https://github.com/Brinven/bluefilesreport/pull/2): fixed broken PDF links — `read.html` chapter-fetch fallback and `chapters/conclusion.html` now point at the live R2 file; the dead `BlueFiles-Draft.pdf` sample link in `chapters/file-22.html` was escaped so it is no longer a live href. Shipped; merge commit `d68a6a4`; production deploy verified on bluefilesreport.com.
+- **Workflow:** All site changes go on a branch and PR with a Cloudflare Pages preview. The captain approves merges. Chris's update requests arrive by email via a routine; replies are drafted for the captain and are never sent to Chris directly.
+- **Current state:** The site serves exactly one PDF: https://files.bluefilesreport.com/Blue_Files_Report.pdf?v=20260502 (497 pages, 15,011,834 bytes).
+- **Pending:** Chris's staged PDFs (Appendix A, two versions of Appendix B, the Drive Field Paper, and four research papers: Hulse, Takahashi ×2, McCluney) are waiting on his answers — whether the appendices are separate downloads or part of the book, which Appendix B version to use, and whether the papers may be hosted. No web work has been started on them.
