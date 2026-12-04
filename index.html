@@ -92,6 +92,7 @@
     .items {
       position: absolute;
       inset: 0;
+      z-index: 1;
       pointer-events: none;
     }
 
@@ -104,14 +105,14 @@
       z-index: var(--z, 1);
       transform: rotate(var(--r, 0deg));
       pointer-events: auto;
-      filter: drop-shadow(0 .35cqw .5cqw rgba(0, 0, 0, .45)) drop-shadow(0 .08cqw .12cqw rgba(0, 0, 0, .4));
+      box-shadow: 0 .35cqw .7cqw rgba(0, 0, 0, .42), 0 .08cqw .16cqw rgba(0, 0, 0, .35);
       transition: transform .18s ease, filter .18s ease;
     }
 
     .item:hover {
       z-index: 9;
       transform: translateY(-.45cqw) rotate(var(--r, 0deg)) scale(1.02);
-      filter: drop-shadow(0 .9cqw 1.1cqw rgba(0, 0, 0, .5)) drop-shadow(0 .1cqw .15cqw rgba(0, 0, 0, .4));
+      box-shadow: 0 .9cqw 1.2cqw rgba(0, 0, 0, .5), 0 .15cqw .3cqw rgba(0, 0, 0, .4);
     }
 
     /* Photos and clippings get a thin white print border; blueprints and cover art do not */
@@ -126,12 +127,6 @@
     .item--decor:hover {
       transform: rotate(var(--r, 0deg));
       z-index: var(--z, 1);
-    }
-
-    /* Placeholder slots use an image under images/desk/placeholders/. When the real image goes in,
-       the src no longer matches and these rules stop applying. */
-    img[src*="/placeholders/"] {
-      outline: 0;
     }
 
     /* Sticky note made in CSS */
@@ -650,22 +645,16 @@
         width: min(100%, var(--mw, 100%));
         max-width: 100%;
         z-index: auto;
-        filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .45));
+        box-shadow: 0 6px 8px rgba(0, 0, 0, .45);
       }
 
       .item:hover {
         transform: translateY(-3px) rotate(var(--r, 0deg));
-        filter: drop-shadow(0 10px 12px rgba(0, 0, 0, .5));
+        box-shadow: 0 10px 12px rgba(0, 0, 0, .5);
       }
 
       .item--photo {
         border-width: 5px;
-      }
-
-      /* Stand-ins for missing images stay on the full desk only */
-      img[src*="/placeholders/"],
-      .item--decor {
-        display: none;
       }
 
       .sticky {
@@ -765,20 +754,19 @@
       <img class="item item--decor" style="--x:-0.65;--y:34.3;--w:8.5;--r:-55deg;--z:4;--mw:9rem" src="images/desk/usb-stick.webp" alt="Black USB flash drive" decoding="async" width="308" height="94">
       <img class="item " style="--x:0.4;--y:40.5;--w:10.5;--r:1.5deg;--z:2;--mw:9rem" src="images/desk/clipping-washington.webp" alt="Newspaper clipping: Flying Saucers Seen Over Washington For 2nd Time In 4 Days" decoding="async" width="433" height="537">
 
-      <!-- ===== Placeholders: to use a real image, change this src (and alt) on the same line. No other edits needed. ===== -->
-      <img class="item " style="--x:51.7;--y:0.5;--w:30.8;--r:0deg;--z:1" src="images/desk/placeholders/reactor-blueprint.svg" alt="" decoding="async" width="630" height="446">
-      <img class="item " style="--x:73.2;--y:2.4;--w:20;--r:2deg;--z:2" src="images/desk/placeholders/hidden-cover.svg" alt="" decoding="async" width="410" height="550">
-      <img class="item " style="--x:70.5;--y:7.3;--w:14.5;--r:-1deg;--z:6" src="images/desk/placeholders/ufology-cover.svg" alt="" decoding="async" width="296" height="480">
-      <img class="item item--photo" style="--x:58;--y:19;--w:8.4;--r:0deg;--z:4" src="images/desk/placeholders/sky-photo.svg" alt="" decoding="async" width="170" height="180">
-      <img class="item " style="--x:50.8;--y:27.8;--w:14.2;--r:-1.5deg;--z:5" src="images/desk/placeholders/screen-schematic.svg" alt="" decoding="async" width="290" height="220">
-      <img class="item " style="--x:54.7;--y:29.3;--w:18.5;--r:3deg;--z:3" src="images/desk/placeholders/pencil-drawing.svg" alt="" decoding="async" width="380" height="280">
-      <img class="item " style="--x:72.3;--y:29.3;--w:25;--r:1deg;--z:4" src="images/desk/placeholders/triangle-blueprint.svg" alt="" decoding="async" width="510" height="500">
-      <img class="item item--photo" style="--x:89.4;--y:31.7;--w:9.5;--r:6deg;--z:7" src="images/desk/placeholders/green-lights.svg" alt="" decoding="async" width="170" height="240">
-      <img class="item " style="--x:62.5;--y:44.9;--w:10.7;--r:0deg;--z:6" src="images/desk/placeholders/reactor-cutaway.svg" alt="" decoding="async" width="220" height="230">
-      <img class="item item--decor" style="--x:50.6;--y:15.9;--w:3.3;--r:16deg;--z:12" src="images/desk/placeholders/pen.svg" alt="" decoding="async" width="60" height="400">
+      <!-- ===== Items from Chris's second batch ===== -->
+      <img class="item " style="--x:49.5;--y:0.3;--w:31;--r:0deg;--z:1;--mw:16rem" src="images/desk/reactor-blueprint.webp" alt="White-on-black technical sheet labeled Sport Model, side view, showing a reactor, reaction tower and emitters" decoding="async" width="1200" height="847">
+      <img class="item " style="--x:76.5;--y:0.5;--w:18.5;--r:2deg;--z:2;--mw:11rem" src="images/desk/hidden-cover.webp" alt="Book cover of Hidden in Plain Sight: Evidence of Exotic UFO Propulsion, by Chad Wanless and Professor Dave Palachik" decoding="async" width="496" height="731">
+      <img class="item " style="--x:68.8;--y:6.6;--w:14.8;--r:-1deg;--z:6;--mw:8.5rem" src="images/desk/ufology-cover.webp" alt="Book cover of UFOLOGY by James M. McCampbell, showing a house at night with lights in the sky" decoding="async" width="214" height="339">
+      <img class="item item--photo" style="--x:58;--y:19;--w:8.4;--r:0deg;--z:4;--mw:9rem" src="images/desk/sky-photo.webp" alt="Color photograph of a disc-shaped object in the clouds, captioned Provo, Utah, July 1966, pilot photograph" decoding="async" width="459" height="336">
+      <img class="item " style="--x:50.8;--y:27.8;--w:14.2;--r:-1.5deg;--z:5;--mw:11rem" src="images/desk/screen-schematic.webp" alt="Blue-on-black grid schematic of a reactor or plasma confinement setup, with a glowing core and handwritten notes" decoding="async" width="500" height="375">
+      <div class="item" role="img" aria-label="Hand-drawn pencil cutaway of a saucer, with seats in the cabin and handwritten annotations" style="--x:54.7;--y:29.3;--w:18.5;--r:3deg;--z:3;--mw:13rem;aspect-ratio:1080/754;background:url(images/desk/pencil-drawing.jpg) center / cover no-repeat"></div>
+      <div class="item" role="img" aria-label="Blue technical blueprint of a triangular craft labeled TR-3B, with a top view and a plan view showing the crew compartment, electromagnetic panels and a reactor" style="--x:72.3;--y:29.3;--w:25;--r:1deg;--z:4;--mw:14rem;aspect-ratio:736/748;background:url(images/desk/triangle-blueprint.jpg) center / cover no-repeat"></div>
+      <img class="item item--photo" style="--x:88.6;--y:32.2;--w:10.4;--r:6deg;--z:7;--mw:8rem" src="images/desk/green-lights.webp" alt="Dark photograph of two green glowing shapes" decoding="async" width="386" height="436">
+      <img class="item " style="--x:62.5;--y:44.9;--w:12;--r:0deg;--z:6;--mw:9rem" src="images/desk/reactor-cutaway.webp" alt="Color cutaway diagrams of two reactor vessels, labeled a and b, showing the core, steam generators and pressurizer" decoding="async" width="550" height="409">
+      <img class="item item--decor" style="--x:50.6;--y:15.9;--w:1.9;--r:16deg;--z:12;--mw:2.6rem" src="images/desk/pen.webp" alt="Green Pentel P205 mechanical pencil" decoding="async" width="53" height="563">
 
-      <!-- Sticky note in CSS. To use a real image instead, replace this line with an <img class="item"> like the ones above. -->
-      <div class="item sticky" style="--x:49.5;--y:39.5;--w:11;--r:.5deg;--z:11;--mw:8rem" role="img" aria-label="Yellow sticky note with the formulas E equals m c squared and E equals m double-arrow c squared"><span>E = mc²</span><span>E = m⇄c²</span></div>
+      <img class="item " style="--x:49.5;--y:39.5;--w:11;--r:.5deg;--z:11;--mw:8rem" src="images/desk/sticky-emc2.webp" alt="Yellow sticky note with the formulas E equals m c squared and E equals m left-right-arrow c squared" decoding="async" width="462" height="489">
     </div>
 
     <div class="stack">

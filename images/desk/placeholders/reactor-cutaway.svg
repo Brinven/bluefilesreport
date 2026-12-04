@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="220" height="230" viewBox="0 0 220 230">
-<rect width="220" height="230" fill="#f1f1ef"/>
-<rect x="10" y="10" width="200" height="210" fill="none" stroke="#b0b0aa" stroke-width="2" stroke-dasharray="9 7" opacity=".85"/>
-<text x="110.0" y="111.4" text-anchor="middle" font-family="Courier New, monospace" font-size="11" font-weight="700" fill="#5b5b57" opacity="1">Reactor cutaway</text>
-<text x="110.0" y="126.3" text-anchor="middle" font-family="Courier New, monospace" font-size="9" font-weight="400" fill="#5b5b57" opacity="0.75">image pending</text>
-</svg>
