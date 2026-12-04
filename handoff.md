@@ -175,3 +175,4 @@ Entries below record work done after the original handoff. Dates are America/Chi
 ## Credits
 
 - Desk background photograph: [Wood Table](https://polyhaven.com/a/wood_table) by Dimitrios Savva, from [Poly Haven](https://polyhaven.com/). Licensed [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) (confirmed on [Poly Haven's license page](https://polyhaven.com/license)). Used as `images/desk-wood.webp`.
+- Desk items on the homepage (`images/desk/*.webp`): images supplied by Chris Bounds by email on Dec 4, 2026, who says they are public use. Provenance of each image has not been independently verified. Images still to come are shown as labeled placeholders in `images/desk/placeholders/`; the green pen there is a drawn stand-in.

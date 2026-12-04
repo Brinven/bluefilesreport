@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="240" viewBox="0 0 170 240">
+<rect width="170" height="240" fill="#10170f"/>
+<rect x="10" y="10" width="150" height="220" fill="none" stroke="#6f8f6b" stroke-width="2" stroke-dasharray="9 7" opacity=".85"/>
+<text x="85.0" y="109.0" text-anchor="middle" font-family="Courier New, monospace" font-size="11" font-weight="700" fill="#c3d9bf" opacity="1">Green-lights</text>
+<text x="85.0" y="123.8" text-anchor="middle" font-family="Courier New, monospace" font-size="11" font-weight="700" fill="#c3d9bf" opacity="1">photo</text>
+<text x="85.0" y="138.7" text-anchor="middle" font-family="Courier New, monospace" font-size="9" font-weight="400" fill="#c3d9bf" opacity="0.75">image pending</text>
+</svg>

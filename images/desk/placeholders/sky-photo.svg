@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="180" viewBox="0 0 170 180">
+<rect width="170" height="180" fill="#e9e6df"/>
+<rect x="10" y="10" width="150" height="160" fill="none" stroke="#a9a496" stroke-width="2" stroke-dasharray="9 7" opacity=".85"/>
+<text x="85.0" y="86.4" text-anchor="middle" font-family="Courier New, monospace" font-size="11" font-weight="700" fill="#5b5a55" opacity="1">Sky UFO photo</text>
+<text x="85.0" y="101.3" text-anchor="middle" font-family="Courier New, monospace" font-size="9" font-weight="400" fill="#5b5a55" opacity="0.75">image pending</text>
+</svg>
