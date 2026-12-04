@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Drive Field Paper &amp; More — BLUE FILES REPORT</title>
+  <meta name="description" content="The Blue Files Drive Field Paper, additional items, and a reference library for the Blue Files Report." />
+  <link rel="canonical" href="https://bluefilesreport.com/field-paper.html" />
+
+  <style>
+    :root {
+      --paper: #eef2f7;
+      --ink: #1f2a44;
+      --muted: #6e7d99;
+      --stamp: #c23b2a;
+      --accent: #2b6cb0;
+      --ring: #b7c3d6;
+      --clip: #8ea2bf;
+      --redact: #0c1630;
+      --grid: rgba(20, 60, 120, .06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      height: 100%;
+      background: #3a2314;
+    }
+
+    /* Desk: texture-only wood look (no photos or third-party images) */
+    body {
+      min-height: 100%;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 25%, rgba(255, 214, 160, .16), transparent 70%),
+        radial-gradient(ellipse 120% 100% at 50% 50%, transparent 55%, rgba(0, 0, 0, .45) 100%),
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, .13) 0 2px, transparent 2px 9px, rgba(255, 220, 180, .035) 9px 10px, transparent 10px 23px),
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, .07) 0 1px, transparent 1px 41px),
+        linear-gradient(180deg, #5d3a22 0%, #4a2d1a 55%, #3d2616 100%);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Helvetica Neue", sans-serif;
+      line-height: 1.6;
+    }
+
+    .wrapper {
+      max-width: 1060px;
+      margin: min(6vh, 5rem) auto;
+      padding: 0 1rem;
+    }
+
+    /* Folder stack: blue folder behind the paper sheet, three tabs on the right edge */
+    .stack {
+      position: relative;
+      padding-right: 9.75rem;
+    }
+
+    .stack::before {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      top: 16px;
+      left: 12px;
+      right: 8rem;
+      bottom: -14px;
+      border-radius: 10px;
+      background: linear-gradient(165deg, #a9d3f3 0%, #6aaee0 100%);
+      box-shadow: 0 24px 44px rgba(0, 0, 0, .5);
+      transform: rotate(1.1deg);
+    }
+
+    .stack>.folder {
+      z-index: 1;
+    }
+
+    .tabs {
+      position: absolute;
+      z-index: 0;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 11.5rem;
+      list-style: none;
+    }
+
+    .tab {
+      position: absolute;
+      right: 0;
+      width: 11rem;
+      min-height: 3.7rem;
+      display: flex;
+      align-items: center;
+      padding: .5rem .9rem .5rem 1.6rem;
+      color: #fff;
+      text-decoration: none;
+      font-family: "Courier New", Courier, monospace;
+      font-weight: 700;
+      font-size: .88rem;
+      letter-spacing: .05em;
+      line-height: 1.25;
+      border-radius: 0 12px 12px 0;
+      border: 1px solid rgba(10, 40, 80, .25);
+      border-left: none;
+      box-shadow: 4px 6px 12px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .35);
+      transition: transform .15s ease, filter .15s ease;
+    }
+
+    .tab:nth-child(1) {
+      top: 4rem;
+      background: linear-gradient(180deg, #2f86d3, #1f6cb5);
+    }
+
+    .tab:nth-child(2) {
+      top: 8.4rem;
+      background: linear-gradient(180deg, #4a9be0, #3084d0);
+    }
+
+    .tab:nth-child(3) {
+      top: 12.8rem;
+      background: linear-gradient(180deg, #6bb2ea, #4a9be0);
+    }
+
+    .tab:hover,
+    .tab:focus-visible {
+      transform: translateX(6px);
+      filter: brightness(1.1);
+    }
+
+    .tab:focus-visible {
+      outline: 3px dashed #fff;
+      outline-offset: -6px;
+    }
+
+    .tab[aria-current="page"] {
+      transform: translateX(10px);
+      box-shadow: 4px 6px 12px rgba(0, 0, 0, .35), inset 0 0 0 2px rgba(255, 255, 255, .7);
+    }
+
+    .folder {
+      position: relative;
+      background: var(--paper);
+      border: 1px solid rgba(0, 0, 0, .08);
+      border-radius: 8px;
+      box-shadow:
+        0 18px 40px rgba(7, 22, 46, .25),
+        inset 0 1px 0 rgba(255, 255, 255, .6);
+      overflow: hidden;
+    }
+
+    .folder::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 220px;
+      height: 36px;
+      background: linear-gradient(#dde6f2, #e7eef8);
+      border-right: 1px solid rgba(0, 0, 0, .08);
+      border-bottom: 1px solid rgba(0, 0, 0, .08);
+      border-radius: 0 0 6px 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7);
+    }
+
+    .clip {
+      position: absolute;
+      right: 26px;
+      top: -14px;
+      width: 60px;
+      height: 48px;
+      background:
+        linear-gradient(#3a4a63, #1e2a44);
+      border-radius: 6px 6px 2px 2px;
+      box-shadow: 0 8px 14px rgba(7, 22, 46, .35);
+    }
+
+    .clip::before,
+    .clip::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 42px;
+      height: 18px;
+      border: 2px solid #1b2741;
+      border-top: none;
+      bottom: -16px;
+      border-radius: 0 0 20px 20px;
+      background: transparent;
+    }
+
+    .holes {
+      position: absolute;
+      left: 14px;
+      top: 0;
+      bottom: 0;
+      width: 22px;
+      background: linear-gradient(90deg, transparent 0 60%, rgba(15, 40, 80, .08) 60% 100%);
+    }
+
+    .hole {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 35%, #0b1a33 0 1px, #21324f 1px 2px, #0c1630 2px, #071226 3px);
+      margin: 60px 0 90px 4px;
+      box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, .15),
+        0 2px 0 rgba(7, 22, 46, .35);
+    }
+
+    .sheet {
+      position: relative;
+      padding: 3.5rem 2.5rem 3rem 3.75rem;
+      background:
+        linear-gradient(180deg, transparent 0 38px, rgba(20, 40, 90, .10) 38px 39px, transparent 39px) repeat-y,
+        linear-gradient(90deg, rgba(20, 100, 200, .55) 44px, transparent 44px) no-repeat;
+      background-size: 100% 28px, 100% 100%;
+    }
+
+    .watermark {
+      position: absolute;
+      inset: 12% 6%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      user-select: none;
+      transform: rotate(-14deg);
+      opacity: .06;
+      filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .25));
+      font: 900 clamp(3rem, 12vw, 9rem)/1 "Impact", "Anton", "Arial Black", system-ui, sans-serif;
+      color: #2b6cb0;
+    }
+
+    .watermark span {
+      border: 8px solid currentColor;
+      padding: .2em .35em;
+      letter-spacing: .06em;
+    }
+
+    .stamp {
+      display: inline-block;
+      color: var(--stamp);
+      border: 3px solid var(--stamp);
+      padding: .15em .5em;
+      font-family: "Courier New", Courier, monospace;
+      font-weight: 700;
+      letter-spacing: .25em;
+      transform: rotate(-2deg);
+      text-transform: uppercase;
+      filter: saturate(.9) contrast(1.2);
+      box-shadow: 0 0 0 1px rgba(194, 59, 42, .35) inset;
+    }
+
+    .type {
+      font-family: "Courier New", Courier, monospace;
+      letter-spacing: .04em;
+    }
+
+    .redact {
+      background: var(--redact);
+      color: transparent;
+      border-radius: 2px;
+      padding: .18em .3em;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, .18) inset;
+    }
+
+    .btn {
+      appearance: none;
+      -webkit-appearance: none;
+      background: transparent;
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      padding: .9rem 1.4rem;
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: .06em;
+      display: inline-flex;
+      gap: .6rem;
+      align-items: center;
+      justify-content: center;
+      transition: .18s ease-in-out;
+      position: relative;
+      font-family: "Courier New", Courier, monospace;
+      cursor: pointer;
+    }
+
+    .btn::before {
+      content: "⟂";
+      color: var(--accent);
+      transform: rotate(90deg);
+      transition: .18s ease-in-out;
+    }
+
+    .btn:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn:hover::before {
+      color: #fff;
+    }
+
+    .btn:focus {
+      outline: 3px dashed var(--accent);
+      outline-offset: 4px
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1.2rem 0 1.6rem;
+    }
+
+    .btn-secondary {
+      border-color: var(--muted);
+      color: var(--muted);
+    }
+
+    .btn-secondary::before {
+      color: var(--muted);
+    }
+
+    .btn-secondary:hover {
+      background: var(--muted);
+      color: #fff;
+    }
+
+    .btn-secondary:hover::before {
+      color: #fff;
+    }
+
+    h1 {
+      margin: 0 0 .25rem 0;
+      font: 700 clamp(1.8rem, 4vw, 2.6rem)/1.2 Georgia, "Times New Roman", serif;
+    }
+
+    .sub {
+      color: var(--muted);
+      margin: 0 0 1.4rem 0;
+      font-size: 0.95rem;
+    }
+
+    hr {
+      border: 0;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(15, 40, 80, .25), transparent);
+      margin: 1.2rem 0 1.2rem;
+    }
+
+    .meta {
+      display: grid;
+      gap: .75rem 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .label {
+      font-size: .72rem;
+      color: var(--muted);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      font-family: "Courier New", Courier, monospace;
+    }
+
+    .value {
+      font-weight: 600
+    }
+
+    .footer {
+      margin-top: 2rem;
+      color: var(--muted);
+      font-size: .9rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px dashed rgba(15, 40, 80, .2);
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-family: "Courier New", Courier, monospace;
+      font-size: .85rem;
+      letter-spacing: .08em;
+    }
+
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+
+    .highlight-box {
+      background: rgba(43, 108, 176, .08);
+      border-left: 3px solid var(--accent);
+      padding: 1rem 1.25rem;
+      margin: 1.2rem 0;
+      font-size: .95rem;
+    }
+
+    .highlight-box strong {
+      color: var(--accent);
+    }
+
+    @media (max-width: 760px) {
+      .stack {
+        display: flex;
+        flex-direction: column-reverse;
+        padding-right: 0;
+      }
+
+      .stack::before {
+        right: 0;
+        left: 6px;
+        transform: rotate(.6deg);
+      }
+
+      /* Tabs move above the folder on narrow screens */
+      .tabs {
+        position: relative;
+        z-index: 2;
+        width: auto;
+        display: flex;
+        gap: .35rem;
+        margin: 0 .5rem -1px;
+      }
+
+      .tab,
+      .tab:nth-child(n) {
+        position: relative;
+        top: auto;
+        right: auto;
+        flex: 1 1 0;
+        width: auto;
+        min-height: 3rem;
+        padding: .4rem .35rem;
+        justify-content: center;
+        text-align: center;
+        font-size: .68rem;
+        letter-spacing: .02em;
+        border: 1px solid rgba(10, 40, 80, .25);
+        border-bottom: none;
+        border-radius: 10px 10px 0 0;
+        box-shadow: 0 -3px 8px rgba(0, 0, 0, .25), inset 0 1px 0 rgba(255, 255, 255, .35);
+      }
+
+      .tab:hover,
+      .tab:focus-visible,
+      .tab[aria-current="page"] {
+        transform: translateY(-4px);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .sheet {
+        padding: 3rem 1.5rem 2rem 2.5rem;
+      }
+
+      .btn-group {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff
+      }
+
+      .wrapper {
+        margin: 0;
+      }
+
+      .folder {
+        box-shadow: none;
+        border: none
+      }
+
+      .clip,
+      .watermark {
+        opacity: .08
+      }
+
+      .btn {
+        display: none
+      }
+    }
+
+    /* Section pages */
+    .doc-card {
+      border: 1px solid rgba(15, 40, 80, .2);
+      background: rgba(43, 108, 176, .05);
+      padding: 1.1rem 1.25rem 0;
+      margin: 1.2rem 0 1.6rem;
+    }
+
+    .doc-card h2,
+    .content h2 {
+      font: 700 1.3rem/1.3 Georgia, "Times New Roman", serif;
+      color: var(--accent);
+      margin: 0 0 .5rem;
+    }
+
+    .content p {
+      margin-bottom: 1rem;
+    }
+
+    .content h2.section {
+      margin-top: 2.2rem;
+    }
+
+    .placeholder {
+      border: 2px dashed var(--muted);
+      color: var(--muted);
+      padding: .8rem 1rem;
+      margin: 1rem 0;
+      font-family: "Courier New", Courier, monospace;
+      font-size: .85rem;
+      letter-spacing: .04em;
+      background: rgba(110, 125, 153, .07);
+    }
+
+    .pending {
+      border: 2px solid var(--stamp);
+      color: var(--stamp);
+      padding: .8rem 1rem;
+      margin: 1.2rem 0;
+      font-family: "Courier New", Courier, monospace;
+      font-size: .88rem;
+      letter-spacing: .04em;
+      background: rgba(194, 59, 42, .06);
+    }
+
+    .pending strong {
+      letter-spacing: .14em;
+    }
+
+    .refs {
+      list-style: none;
+      counter-reset: ref;
+      margin: 1rem 0;
+    }
+
+    .refs li {
+      counter-increment: ref;
+      position: relative;
+      padding: 0 0 1rem 2.2rem;
+      font-size: .95rem;
+    }
+
+    .refs li::before {
+      content: counter(ref);
+      position: absolute;
+      left: 0;
+      top: .1rem;
+      width: 1.5rem;
+      height: 1.5rem;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font: 700 .75rem/1.4rem "Courier New", Courier, monospace;
+      text-align: center;
+    }
+
+    .refs a,
+    .content a {
+      color: var(--accent);
+    }
+
+    .small-note {
+      font-family: "Courier New", Courier, monospace;
+      font-size: .8rem;
+      color: var(--muted);
+      letter-spacing: .03em;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="wrapper">
+    <div class="stack">
+      <div class="folder">
+        <div class="clip" aria-hidden="true"></div>
+        <div class="holes" aria-hidden="true">
+          <div class="hole"></div>
+          <div class="hole"></div>
+          <div class="hole"></div>
+        </div>
+
+        <div class="sheet" role="main">
+          <p class="type" style="margin:0 0 .25rem 0; letter-spacing:.18em;">BLUE FILES REPORT</p>
+
+          <h1>Drive Field Paper &amp; More</h1>
+          <p class="sub type">Supplementary Files · Drive Field Paper · Reference Library</p>
+
+          <hr />
+
+          <div class="content">
+            <!-- PDF file: https://files.bluefilesreport.com/Blue_Files_Drive_Field_Paper.pdf (uploaded to R2 separately) -->
+            <h2>Drive Field Paper</h2>
+            <div class="placeholder">[Description of the Drive Field Paper to be supplied by Chris Bounds.]</div>
+
+            <div class="doc-card">
+              <h2>Blue Files Drive Field Paper (PDF)</h2>
+              <p class="small-note">55 pages · PDF</p>
+            <p>
+              <a class="btn" href="https://files.bluefilesreport.com/Blue_Files_Drive_Field_Paper.pdf?v=20261204" target="_blank" rel="noopener" style="background: var(--accent); color: #fff;">VIEW / DOWNLOAD DRIVE FIELD PAPER</a>
+            </p>
+            <p class="small-note">Opens in your browser's PDF viewer; use its download button to save a copy.</p>
+            </div>
+
+            <h2 class="section">More</h2>
+            <div class="placeholder">[Additional items for this section: contents to be confirmed by Chris Bounds.]</div>
+
+            <h2 class="section">Reference Library</h2>
+            <p>
+              Papers and articles cited in the Blue Files Report. They are listed for reference only; copies are not
+              hosted on this site, and the links go to the original sources where one is available.
+            </p>
+            <ol class="refs">
+              <li>
+                George Hulse, “A Theory for Fusion via a Tetrahedral Proton Cell Collapsing on an Electron,”
+                <em>Infinite Energy Magazine</em>, Issue 125 (January/February 2016), p. 14.
+              </li>
+              <li>
+                Akito Takahashi, “Physics of Cold Fusion by TSC Theory,” <em>Journal of Physical Science and
+                  Application</em> 3(3), 191–198 (2013). Republished in <em>Journal of Condensed Matter Nuclear
+                  Science</em> 13(1), 565–578 (2014):
+                <a href="https://doi.org/10.70923/001c.72286" target="_blank" rel="noopener">doi.org/10.70923/001c.72286</a>.
+              </li>
+              <li>
+                Akito Takahashi, “Tetrahedral and Octahedral Resonance Fusion under Transient Condensation of
+                Deuterons at Lattice Focal Points,” <em>Proceedings of the 9th International Conference on Cold
+                  Fusion (ICCF-9)</em>, Beijing, 2002, Tsinghua University Press. Available from
+                <a href="https://www.lenr-canr.org/acrobat/TakahashiAtetrahedra.pdf" target="_blank" rel="noopener">LENR-CANR.org</a>.
+              </li>
+              <li>
+                Sean McCluney, “Sonoluminescence: Sound into Light,” senior thesis, Department of Physics,
+                University of California, Santa Cruz, 2010.
+              </li>
+            </ol>
+          </div>
+
+          <nav class="nav-links">
+            <a href="index.html">← Home</a>
+            <a href="about.html">About the Research</a>
+            <a href="contact.html">Contact</a>
+          </nav>
+
+          <footer class="footer">
+            <div>© 2025 Chris Bounds — Blue Files Project</div>
+            <div class="type">Ref: BFR-01 · Public</div>
+          </footer>
+        </div>
+      </div>
+    <nav class="tabs" aria-label="Report sections">
+      <a class="tab" href="appendix-a.html">Appendix A</a>
+      <a class="tab" href="appendix-b.html">Appendix B</a>
+      <a class="tab" href="field-paper.html" aria-current="page">Drive Field Paper &amp; More</a>
+    </nav>
+    </div>
+  </div>
+
+</body>
+
+</html>
