@@ -200,11 +200,11 @@ body {
   cursor: pointer;
   transition: filter .15s ease, background .15s ease, box-shadow .15s ease;
 }
-/* Same order top to bottom: Report, Science Papers, Appendix B, Appendix A (so A, B, Science read bottom to top). */
+/* Same order top to bottom: Report, Science Papers, Appendix A, Appendix B. */
 .tab[data-tab="report"]          { --k: 0; --fc1: #cfe8fa; --fc2: #b9dcf4; }
 .tab[data-tab="science-papers"]  { --k: 1; --fc1: #b9dcf4; --fc2: #a3d0ee; }
-.tab[data-tab="appendix-b"]      { --k: 2; --fc1: #a3d0ee; --fc2: #8dc3e8; }
-.tab[data-tab="appendix-a"]      { --k: 3; --fc1: #8dc3e8; --fc2: #78b5e0; }
+.tab[data-tab="appendix-a"]      { --k: 2; --fc1: #a3d0ee; --fc2: #8dc3e8; }
+.tab[data-tab="appendix-b"]      { --k: 3; --fc1: #8dc3e8; --fc2: #78b5e0; }
 .tab:hover { filter: brightness(1.07); }
 .tab:focus-visible { outline: 3px solid #fff; outline-offset: 2px; z-index: 3; box-shadow: 0 0 0 5px var(--accent); }
 .tab[aria-current="page"] {
