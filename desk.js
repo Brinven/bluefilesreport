@@ -59,7 +59,6 @@
         el.alt = it[1];
         if (o.w && o.h) { el.width = o.w; el.height = o.h; }
         el.className = 'item' + (o.cls ? ' ' + o.cls : '');
-        el.decoding = 'async';
         el.draggable = false;
       }
       el.style.cssText += ';--x:' + wide[0] + ';--y:' + wide[1] + ';--w:' + wide[2] + ';--r:' + wide[3] + 'deg;--z:' + wide[4];
