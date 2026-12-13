@@ -1,0 +1,492 @@
+/* ==========================================================================
+   Blue Files Report: the desk.
+   Shared by index.html, appendix-a.html, appendix-b.html and
+   science-papers.html. The desk items are built by desk.js.
+
+   Layout idea: the scene is drawn in a fixed "design space" (1440 units wide
+   on a laptop or desktop, 430 units wide on a phone or small window) and every
+   size is written as N * var(--u), where --u is one design unit. Because --u
+   follows the width of the desk, the whole scattered desk, the folder and the
+   tabs scale together and never fall back to a plain list.
+   ========================================================================== */
+:root {
+  --paper: #eef2f7;
+  --ink: #1f2a44;
+  --muted: #5d6c88;
+  --stamp: #c23b2a;
+  --accent: #2b6cb0;
+  --redact: #0c1630;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { height: 100%; background-color: #2a1a10; }
+
+/* Desk top: CC0 photo of Poly Haven "Wood Table" (images/desk-wood.webp), plus lighting and vignette */
+body {
+  min-height: 100%;
+  color: var(--ink);
+  background-color: #2a1a10;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 50% 20%, rgba(255, 220, 175, .22) 0%, transparent 58%),
+    radial-gradient(ellipse 100% 100% at 50% 50%, transparent 36%, rgba(0, 0, 0, .38) 72%, rgba(0, 0, 0, .62) 100%),
+    url("images/desk-wood.webp");
+  background-size: auto, auto, cover;
+  background-position: center 18%, center, center;
+  background-repeat: no-repeat;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Helvetica Neue", sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+@media (min-width: 980px) {
+  body { background-attachment: scroll, scroll, fixed; }
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ---------- The desk and its scene ---------- */
+.desk {
+  container-type: inline-size;
+  max-width: 1700px;
+  margin: 0 auto;
+}
+
+.scene {
+  --u: calc(100vw / 1440);               /* fallback if container units are missing */
+  position: relative;
+  height: calc(800 * var(--u));
+  overflow: hidden;                      /* items may hang past the edge, as on a real desk */
+  isolation: isolate;
+}
+@supports (width: 1cqw) {
+  .scene { --u: calc(100cqw / 1440); }
+}
+
+/* Phones and small windows: a second, compact design space (430 wide).
+   The desk is capped so it never gets absurdly large on a tablet. */
+@media (max-width: 979px) {
+  .desk { max-width: 640px; }
+  .scene { --u: calc(min(100vw, 640px) / 430); height: calc(1520 * var(--u)); }
+}
+@supports (width: 1cqw) {
+  @media (max-width: 979px) {
+    .scene { --u: calc(100cqw / 430); }
+  }
+}
+
+/* ---------- Desk items (built by desk.js) ---------- */
+.items { position: absolute; inset: 0; z-index: 1; }
+
+.item {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: auto;
+  z-index: var(--z, 1);
+  transform: rotate(var(--r, 0deg));
+  transform-origin: 50% 50%;
+  box-shadow:
+    0 calc(1.5 * var(--u)) calc(3 * var(--u)) rgba(0, 0, 0, .35),
+    0 calc(7 * var(--u)) calc(14 * var(--u)) rgba(0, 0, 0, .34);
+  transition: transform .25s ease, box-shadow .25s ease;
+  user-select: none;
+}
+.item--photo {
+  border: calc(4 * var(--u)) solid #f3efe4;
+  border-bottom-width: calc(9 * var(--u));
+}
+.item--print { background: #fff; }
+.item--decor { box-shadow: none; filter: drop-shadow(0 calc(3 * var(--u)) calc(3 * var(--u)) rgba(0, 0, 0, .45)); }
+.item--decor.item--flat { filter: none; }
+.item:hover {
+  transform: translateY(calc(-4 * var(--u))) rotate(var(--r, 0deg)) scale(1.02);
+}
+.item--decor:hover { transform: rotate(var(--r, 0deg)); }
+
+@media (max-width: 979px) {
+  .item {
+    left: calc(var(--nx) * var(--u));
+    top: calc(var(--ny) * var(--u));
+    width: calc(var(--nw) * var(--u));
+    z-index: var(--nz, 1);
+    transform: rotate(var(--nr, 0deg));
+  }
+  .item:not([data-narrow]) { display: none; }
+  .item:hover { transform: rotate(var(--nr, 0deg)); }
+}
+
+/* ---------- The folder stack ---------- */
+.stack {
+  --pw: 520;       /* paper width, in design units */
+  --ph: 640;       /* paper height */
+  --off: 14;       /* sideways step between folders behind the paper */
+  --base: 8;       /* how far the first folder sticks out past the paper */
+  --tabw: 46;
+  --tabh: 144;
+  --tabgap: 6;
+  --tabfont: 14;
+  position: absolute;
+  z-index: 10;
+  left: calc(120 * var(--u));
+  top: calc(110 * var(--u));
+  width: calc(var(--pw) * var(--u));
+  height: calc(var(--ph) * var(--u));
+}
+@media (max-width: 979px) {
+  .stack {
+    --pw: 318;
+    --ph: 760;
+    --off: 6;
+    --base: 5;
+    --tabw: 50;
+    --tabh: 134;
+    --tabgap: 4;
+    --tabfont: 13;
+    left: calc(12 * var(--u));
+    top: calc(150 * var(--u));
+  }
+}
+
+/* Light-blue folders stacked behind the paper, each offset a bit further right and down */
+.layer {
+  --k: 0;
+  position: absolute;
+  top: calc((4 + 4 * var(--k)) * var(--u));
+  bottom: calc(-1 * (6 + 4 * var(--k)) * var(--u));
+  left: calc(12 * var(--u));
+  right: calc(-1 * (var(--base) + var(--off) * var(--k)) * var(--u));
+  border-radius: calc(9 * var(--u));
+  background: linear-gradient(180deg, var(--fc1), var(--fc2));
+  box-shadow: 0 calc(3 * var(--u)) calc(8 * var(--u)) rgba(0, 0, 0, .4), inset 0 0 0 1px rgba(20, 70, 130, .35);
+  transform-origin: 0 50%;
+  transform: rotate(calc(.35deg * (var(--k) + 1)));
+  z-index: calc(1 + 3 - var(--k));
+}
+.layer:nth-of-type(1) { --k: 0; --fc1: #cfe8fa; --fc2: #b9dcf4; }
+.layer:nth-of-type(2) { --k: 1; --fc1: #b9dcf4; --fc2: #a3d0ee; }
+.layer:nth-of-type(3) { --k: 2; --fc1: #a3d0ee; --fc2: #8dc3e8; }
+.layer:nth-of-type(4) { --k: 3; --fc1: #8dc3e8; --fc2: #78b5e0; }
+
+/* Tall vertical tabs, staggered down the right edge. Their places are fixed:
+   clicking never moves or reorders them, only the selected one looks different. */
+.tabs { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.tab {
+  --k: 0;
+  pointer-events: auto;
+  position: absolute;
+  left: calc(100% + (var(--base) - 3 + var(--off) * var(--k)) * var(--u));
+  top: calc((10 + var(--k) * (var(--tabh) + var(--tabgap))) * var(--u));
+  width: calc(var(--tabw) * var(--u));
+  height: calc(var(--tabh) * var(--u));
+  min-width: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  font: 700 max(10.5px, calc(var(--tabfont) * var(--u))) / 1 "Courier New", Courier, monospace;
+  letter-spacing: .06em;
+  white-space: nowrap;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #0e3560;
+  background: linear-gradient(90deg, var(--fc1), var(--fc2));
+  border-radius: 0 calc(10 * var(--u)) calc(10 * var(--u)) 0;
+  box-shadow: 3px 2px 6px rgba(0, 0, 0, .35), inset 0 0 0 1px rgba(20, 70, 130, .4);
+  cursor: pointer;
+  transition: filter .15s ease, background .15s ease, box-shadow .15s ease;
+}
+/* Same order top to bottom: Report, Science Papers, Appendix A, Appendix B. */
+.tab[data-tab="report"]          { --k: 0; --fc1: #cfe8fa; --fc2: #b9dcf4; }
+.tab[data-tab="science-papers"]  { --k: 1; --fc1: #b9dcf4; --fc2: #a3d0ee; }
+.tab[data-tab="appendix-a"]      { --k: 2; --fc1: #a3d0ee; --fc2: #8dc3e8; }
+.tab[data-tab="appendix-b"]      { --k: 3; --fc1: #8dc3e8; --fc2: #78b5e0; }
+.tab:hover { filter: brightness(1.07); }
+.tab:focus-visible { outline: 3px solid #fff; outline-offset: 2px; z-index: 3; box-shadow: 0 0 0 5px var(--accent); }
+.tab[aria-current="page"] {
+  background: linear-gradient(90deg, #ffffff, #e8f4ff);
+  color: #08284a;
+  box-shadow: 3px 2px 8px rgba(0, 0, 0, .4), inset 0 0 0 2px #1f6cb5, 0 0 0 2px rgba(255, 255, 255, .55);
+  z-index: 2;
+}
+
+/* ---------- The paper (the front sheet) ---------- */
+.paper {
+  position: relative;
+  z-index: 6;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--paper);
+  border-radius: calc(6 * var(--u));
+  box-shadow: 0 calc(5 * var(--u)) calc(16 * var(--u)) rgba(0, 0, 0, .45), 0 0 0 1px rgba(15, 40, 80, .2);
+  transform: rotate(-.8deg);
+  font-size: max(10px, calc(14.5 * var(--u)));
+}
+@media (max-width: 979px) {
+  .paper { font-size: max(12px, calc(13 * var(--u))); }
+  .clip { right: calc(22 * var(--u)); }
+  .panel-bar { padding-right: 1em; }
+}
+.paper::before {   /* faint ruled lines and a margin line, like writing paper */
+  content: "";
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(180deg, transparent 0 1.9em, rgba(20, 40, 90, .08) 1.9em calc(1.9em + 1px)) 0 0 / 100% 1.95em repeat-y,
+    linear-gradient(90deg, rgba(20, 100, 200, .5) 2.6em, transparent 2.6em);
+}
+
+/* Blue binder clip at the top right */
+.clip {
+  position: absolute;
+  z-index: 12;
+  top: calc(-16 * var(--u));
+  right: calc(46 * var(--u));
+  width: calc(46 * var(--u));
+  height: calc(66 * var(--u));
+  transform: rotate(-.8deg);
+  filter: drop-shadow(0 calc(2 * var(--u)) calc(2 * var(--u)) rgba(0, 0, 0, .4));
+  pointer-events: none;
+}
+.clip::before {  /* the black body */
+  content: "";
+  position: absolute; left: 0; right: 0; top: calc(14 * var(--u)); bottom: 0;
+  border-radius: calc(4 * var(--u)) calc(4 * var(--u)) calc(2 * var(--u)) calc(2 * var(--u));
+  background: linear-gradient(180deg, #3b86d6, #1f5fa8 70%, #174a85);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25);
+}
+.clip::after {   /* the silver wire handle */
+  content: "";
+  position: absolute; left: 14%; right: 14%; top: 0; height: calc(26 * var(--u));
+  border: calc(3 * var(--u)) solid #c5ccd6;
+  border-bottom: 0;
+  border-radius: calc(16 * var(--u)) calc(16 * var(--u)) 0 0;
+}
+/* Punch holes */
+.holes {
+  position: absolute; z-index: 3; left: .9em; top: 0; bottom: 0;
+  display: flex; flex-direction: column; justify-content: space-evenly; align-items: center;
+  pointer-events: none;
+}
+.hole {
+  width: .95em; height: .95em; border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #2a1a10 0 55%, #4b3322 100%);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, .7), 0 1px 0 rgba(255, 255, 255, .5);
+}
+
+/* Yellow sticky note overlapping the bottom right of the paper */
+.sticky-note {
+  position: absolute;
+  z-index: 14;
+  right: calc(-30 * var(--u));
+  bottom: calc(-50 * var(--u));
+  width: calc(124 * var(--u));
+  height: auto;
+  transform: rotate(-3deg);
+  box-shadow: 0 calc(3 * var(--u)) calc(8 * var(--u)) rgba(0, 0, 0, .4);
+  pointer-events: none;
+}
+@media (max-width: 979px) {
+  .sticky-note { width: calc(100 * var(--u)); right: calc(-40 * var(--u)); bottom: calc(-48 * var(--u)); }
+}
+
+/* ---------- Panel inside the paper (swapped by desk.js) ---------- */
+.panel {
+  position: relative;
+  z-index: 5;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  outline: none;
+}
+.panel-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2em 1.6em .8em 3.5em;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(43, 108, 176, .5) transparent;
+}
+.panel:focus-visible .panel-scroll { box-shadow: inset 0 0 0 2px var(--accent); }
+@media (max-width: 979px) {
+  .panel-scroll { padding-top: 3.8em; }
+}
+
+.watermark {
+  position: absolute; inset: 12% 4%; z-index: 0;
+  display: flex; align-items: center; justify-content: center;
+  pointer-events: none; user-select: none;
+  transform: rotate(-14deg); opacity: .06;
+  font: 900 3.4em/1 "Impact", "Anton", "Arial Black", system-ui, sans-serif;
+  color: #2b6cb0;
+}
+.watermark span { border: .12em solid currentColor; padding: .2em .35em; letter-spacing: .06em; }
+
+.panel-scroll > * { position: relative; z-index: 1; }
+
+.type { font-family: "Courier New", Courier, monospace; letter-spacing: .04em; }
+.kicker { margin: 0 0 .4em; font-size: .8em; letter-spacing: .14em; }
+
+.stamp {
+  display: inline-block;
+  color: var(--stamp);
+  border: 3px solid var(--stamp);
+  padding: .1em .45em;
+  font: 700 .82em "Courier New", Courier, monospace;
+  letter-spacing: .25em;
+  transform: rotate(-2deg);
+  text-transform: uppercase;
+  box-shadow: 0 0 0 1px rgba(194, 59, 42, .35) inset;
+}
+
+h1 { margin: .3em 0 .2em; font: 700 2em/1.12 Georgia, "Times New Roman", serif; }
+@media (max-width: 979px) { h1 { font-size: 1.6em; } }
+h2 { font: 700 1.25em/1.3 Georgia, "Times New Roman", serif; color: var(--accent); margin: 0 0 .4em; }
+h2.section { margin-top: 1.6em; }
+.sub { color: var(--muted); margin: 0 0 .8em; font-size: .85em; line-height: 1.45; }
+hr { border: 0; height: 1px; background: linear-gradient(90deg, rgba(15, 40, 80, .28), transparent); margin: .8em 0; }
+.panel-scroll p { margin-bottom: .8em; }
+.panel-scroll a { color: var(--accent); }
+
+.highlight-box {
+  background: rgba(43, 108, 176, .09);
+  border-left: 3px solid var(--accent);
+  padding: .6em .85em;
+  margin: .8em 0;
+  font-size: .95em;
+  line-height: 1.45;
+}
+.highlight-box strong { color: var(--accent); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6em;
+  background: var(--accent); color: #fff !important;
+  border: 2px solid var(--accent);
+  padding: .65em 1.2em;
+  min-height: 44px;
+  text-decoration: none;
+  font: 700 .95em "Courier New", Courier, monospace;
+  letter-spacing: .06em;
+  transition: background .18s, color .18s;
+}
+.btn::before { content: "⟂"; transform: rotate(90deg); }
+.btn:hover { background: #1d4f86; border-color: #1d4f86; }
+.btn:focus-visible { outline: 3px dashed var(--accent); outline-offset: 4px; }
+.btn-row { margin: .9em 0 .3em; }
+.small-note { font: .8em/1.4 "Courier New", Courier, monospace; color: var(--muted); letter-spacing: .03em; }
+
+.doc-card {
+  border: 1px solid rgba(15, 40, 80, .22);
+  background: rgba(43, 108, 176, .06);
+  padding: .9em 1em .3em;
+  margin: 1em 0 1.2em;
+}
+.doc-card p { margin-bottom: .7em; }
+
+.refs { list-style: none; counter-reset: ref; margin: .8em 0; }
+.refs li { counter-increment: ref; position: relative; padding: 0 0 .9em 2.3em; font-size: .95em; line-height: 1.45; }
+.refs li::before {
+  content: counter(ref);
+  position: absolute; left: 0; top: .1em; width: 1.6em; height: 1.6em;
+  border: 1px solid var(--accent); color: var(--accent);
+  font: 700 .75em/1.9em "Courier New", Courier, monospace; text-align: center;
+}
+
+.label { font: .68em "Courier New", Courier, monospace; color: var(--muted); letter-spacing: .18em; text-transform: uppercase; }
+.value { font-weight: 600; font-size: .95em; }
+.meta { display: grid; gap: .7em 1.1em; grid-template-columns: repeat(auto-fit, minmax(9em, 1fr)); }
+
+/* ---------- Bottom bar of the paper: More details, About, Contact ---------- */
+.panel-bar {
+  flex: none;
+  position: relative;
+  z-index: 3;
+  min-height: 3.1em;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .1em 1em;
+  padding: .35em 6.4em .35em 3.5em;   /* leaves room for the sticky note at the right */
+  border-top: 1px dashed rgba(15, 40, 80, .3);
+  background: var(--paper);
+}
+.panel-bar a, .more-toggle {
+  font: 700 .82em "Courier New", Courier, monospace;
+  letter-spacing: .05em;
+  color: var(--accent);
+  text-decoration: none;
+}
+.panel-bar a { padding: .55em 0; }
+.panel-bar a:hover, .more-toggle:hover { text-decoration: underline; }
+.panel-bar a:focus-visible, .more-toggle:focus-visible { outline: 3px dashed var(--accent); outline-offset: 3px; }
+.more-toggle {
+  appearance: none; -webkit-appearance: none;
+  background: rgba(43, 108, 176, .1);
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  padding: .5em .8em;
+  min-height: 36px;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+.more-toggle .chev { display: inline-block; margin-left: .35em; transition: transform .2s ease; }
+.more-toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.panel-bar .spacer { flex: 1; }
+
+/* The "More details" fly-out: slides up from the bar over the lower part of the paper */
+.drawer {
+  position: absolute;
+  z-index: 2;
+  left: 0; right: 0;
+  bottom: 3.1em;
+  max-height: 72%;
+  overflow-y: auto;
+  padding: 1em 1.6em 1em 3.5em;
+  background: var(--paper);
+  border-top: 2px solid var(--accent);
+  box-shadow: 0 -8px 18px rgba(15, 40, 80, .28);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: transform .24s ease, opacity .2s ease, visibility 0s linear .24s;
+}
+.drawer.is-open {
+  visibility: visible; opacity: 1; transform: none;
+  transition: transform .24s ease, opacity .2s ease;
+}
+.drawer .notes { font: .78em/1.5 "Courier New", Courier, monospace; letter-spacing: .06em; }
+.drawer .footer { margin-top: .9em; color: var(--muted); font-size: .8em; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .3em 1em; }
+
+/* Without JavaScript there is no fly-out: the details just sit under the report */
+html:not(.js) .panel { display: block; overflow-y: auto; }
+html:not(.js) .panel-scroll { overflow: visible; }
+html:not(.js) .drawer { position: static; visibility: visible; opacity: 1; transform: none; max-height: none; box-shadow: none; border-top: 1px dashed rgba(15, 40, 80, .3); }
+html:not(.js) .more-toggle { display: none; }
+
+/* While a deep link like /#appendix-b is fetching its tab, don't flash the report */
+html.swap-pending #folder-panel { visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .item, .tab, .drawer, .drawer.is-open, .more-toggle .chev, .btn { transition: none !important; }
+  .item:hover { transform: rotate(var(--r, 0deg)); }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 979px) {
+  .item:hover { transform: rotate(var(--nr, 0deg)); }
+}
+
+@media print {
+  body { background: #fff; }
+  .items, .layer, .tabs, .clip, .holes, .sticky-note, .panel-bar, .more-toggle { display: none !important; }
+  .scene { height: auto; overflow: visible; }
+  .stack { position: static; width: auto; height: auto; }
+  .paper { transform: none; box-shadow: none; height: auto; }
+  .panel-scroll { overflow: visible; }
+  .drawer { position: static; visibility: visible; opacity: 1; transform: none; max-height: none; box-shadow: none; }
+}
