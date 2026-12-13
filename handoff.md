@@ -169,3 +169,9 @@ Entries below record work done after the original handoff. Dates are America/Chi
 - **Workflow:** All site changes go on a branch and PR with a Cloudflare Pages preview. The captain approves merges. Chris's update requests arrive by email via a routine; replies are drafted for the captain and are never sent to Chris directly.
 - **Current state:** The site serves exactly one PDF: https://files.bluefilesreport.com/Blue_Files_Report.pdf?v=20260502 (497 pages, 15,011,834 bytes).
 - **Pending:** Chris's staged PDFs (Appendix A, two versions of Appendix B, the Drive Field Paper, and four research papers: Hulse, Takahashi ×2, McCluney) are waiting on his answers — whether the appendices are separate downloads or part of the book, which Appendix B version to use, and whether the papers may be hosted. No web work has been started on them.
+
+---
+
+## Credits
+
+- Desk background photograph: [Wood Table](https://polyhaven.com/a/wood_table) by Dimitrios Savva, from [Poly Haven](https://polyhaven.com/). Licensed [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) (confirmed on [Poly Haven's license page](https://polyhaven.com/license)). Used as `images/desk-wood.webp`.

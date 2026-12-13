@@ -35,24 +35,124 @@
       padding: 0
     }
 
-    html,
-    body {
-      height: 100%
+    html {
+      height: 100%;
+      background-color: #2a1a10;
     }
 
+    /* Desk: CC0 photo of Poly Haven "Wood Table" (images/desk-wood.webp), plus CSS lighting and vignette */
     body {
+      min-height: 100%;
       color: var(--ink);
-      background:
-        radial-gradient(circle at 12px 12px, var(--grid) 2px, transparent 2px) 0 0/24px 24px,
-        linear-gradient(180deg, #e3ebf7 0%, #dbe4f2 60%, #d2dced 100%);
+      background-color: #2a1a10;
+      background-image:
+        radial-gradient(ellipse 80% 55% at 50% 20%, rgba(255, 220, 175, .22) 0%, transparent 58%),
+        radial-gradient(ellipse 100% 100% at 50% 50%, transparent 36%, rgba(0, 0, 0, .38) 72%, rgba(0, 0, 0, .62) 100%),
+        url("images/desk-wood.webp");
+      background-size: auto, auto, cover;
+      background-position: center 18%, center, center;
+      background-repeat: no-repeat;
       font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Helvetica Neue", sans-serif;
       line-height: 1.6;
     }
 
+    @media (min-width: 761px) {
+      body {
+        background-attachment: scroll, scroll, fixed;
+      }
+    }
+
     .wrapper {
-      max-width: 900px;
+      max-width: 1060px;
       margin: min(6vh, 5rem) auto;
       padding: 0 1rem;
+    }
+
+    /* Folder stack: blue folder behind the paper sheet, three tabs on the right edge */
+    .stack {
+      position: relative;
+      padding-right: 9.75rem;
+    }
+
+    .stack::before {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      top: 16px;
+      left: 12px;
+      right: 8rem;
+      bottom: -14px;
+      border-radius: 10px;
+      background: linear-gradient(165deg, #a9d3f3 0%, #6aaee0 100%);
+      box-shadow: 0 24px 44px rgba(0, 0, 0, .5);
+      transform: rotate(1.1deg);
+    }
+
+    .stack>.folder {
+      z-index: 1;
+    }
+
+    .tabs {
+      position: absolute;
+      z-index: 0;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 11.5rem;
+      list-style: none;
+    }
+
+    .tab {
+      position: absolute;
+      right: 0;
+      width: 11rem;
+      min-height: 3.7rem;
+      display: flex;
+      align-items: center;
+      padding: .5rem .9rem .5rem 1.6rem;
+      color: #fff;
+      text-decoration: none;
+      font-family: "Courier New", Courier, monospace;
+      font-weight: 700;
+      font-size: .88rem;
+      letter-spacing: .05em;
+      line-height: 1.25;
+      border-radius: 0 12px 12px 0;
+      border: 1px solid rgba(10, 40, 80, .25);
+      border-left: none;
+      box-shadow: 4px 6px 12px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .35);
+      transition: transform .15s ease, filter .15s ease;
+    }
+
+    .tab:nth-child(1) {
+      top: 4rem;
+      background: linear-gradient(180deg, #2f86d3, #1f6cb5);
+    }
+
+    .tab:nth-child(2) {
+      top: 8.4rem;
+      background: linear-gradient(180deg, #4a9be0, #3084d0);
+    }
+
+    .tab:nth-child(3) {
+      top: 12.8rem;
+      background: linear-gradient(180deg, #6bb2ea, #4a9be0);
+    }
+
+    .tab:hover,
+    .tab:focus-visible {
+      transform: translateX(6px);
+      filter: brightness(1.1);
+    }
+
+    .tab:focus-visible {
+      outline: 3px dashed #fff;
+      outline-offset: -6px;
+    }
+
+    .tab[aria-current="page"] {
+      transform: translateX(10px);
+      box-shadow: 4px 6px 12px rgba(0, 0, 0, .35), inset 0 0 0 2px rgba(255, 255, 255, .7);
     }
 
     .folder {
@@ -329,6 +429,55 @@
       color: var(--accent);
     }
 
+    @media (max-width: 760px) {
+      .stack {
+        display: flex;
+        flex-direction: column-reverse;
+        padding-right: 0;
+      }
+
+      .stack::before {
+        right: 0;
+        left: 6px;
+        transform: rotate(.6deg);
+      }
+
+      /* Tabs move above the folder on narrow screens */
+      .tabs {
+        position: relative;
+        z-index: 2;
+        width: auto;
+        display: flex;
+        gap: .35rem;
+        margin: 0 .5rem -1px;
+      }
+
+      .tab,
+      .tab:nth-child(n) {
+        position: relative;
+        top: auto;
+        right: auto;
+        flex: 1 1 0;
+        width: auto;
+        min-height: 3rem;
+        padding: .4rem .35rem;
+        justify-content: center;
+        text-align: center;
+        font-size: .68rem;
+        letter-spacing: .02em;
+        border: 1px solid rgba(10, 40, 80, .25);
+        border-bottom: none;
+        border-radius: 10px 10px 0 0;
+        box-shadow: 0 -3px 8px rgba(0, 0, 0, .25), inset 0 1px 0 rgba(255, 255, 255, .35);
+      }
+
+      .tab:hover,
+      .tab:focus-visible,
+      .tab[aria-current="page"] {
+        transform: translateY(-4px);
+      }
+    }
+
     @media (max-width: 600px) {
       .sheet {
         padding: 3rem 1.5rem 2rem 2.5rem;
@@ -373,6 +522,7 @@
 <body>
 
   <div class="wrapper">
+    <div class="stack">
     <div class="folder">
       <div class="clip" aria-hidden="true"></div>
       <div class="holes" aria-hidden="true">
@@ -477,6 +627,12 @@
           <div class="type">Ref: BFR-01 · Rev 1.0 · Public</div>
         </footer>
       </div>
+    </div>
+    <nav class="tabs" aria-label="Report sections">
+      <a class="tab" href="appendix-a.html" title="A detailed breakdown of the Blue Files 10 and 11 Reticulum vehicle.">Appendix A</a>
+      <a class="tab" href="appendix-b.html" title="The possible real-world application of some of this technology: the fusion reactor and the energy harvesting cells.">Appendix B</a>
+      <a class="tab" href="science-papers.html">Science papers</a>
+    </nav>
     </div>
   </div>
 
