@@ -170,6 +170,12 @@ Entries below record work done after the original handoff. Dates are America/Chi
 - **Current state:** The site serves exactly one PDF: https://files.bluefilesreport.com/Blue_Files_Report.pdf?v=20260502 (497 pages, 15,011,834 bytes).
 - **Pending:** Chris's staged PDFs (Appendix A, two versions of Appendix B, the Drive Field Paper, and four research papers: Hulse, Takahashi ×2, McCluney) are waiting on his answers — whether the appendices are separate downloads or part of the book, which Appendix B version to use, and whether the papers may be hosted. No web work has been started on them.
 
+### 2026-12-13
+
+- **PR #4** (https://github.com/Brinven/bluefilesreport/pull/4): folder-tab homepage and new pages. Added Appendix A (`appendix-a.html`), Appendix B (`appendix-b.html`) and Science Papers (`science-papers.html`, formerly the Drive Field Paper page), with a photo-realistic CC0 wood desk background (Poly Haven). Tabs were labeled Appendix A, Appendix B, Science Papers and carried Chris's descriptions. The Hulse citation was set to *Infinite Energy* Vol 21, Issue 125, 2016, and chapters 10, 11 and 22 link to Science Papers. The three PDFs (Appendix A, Appendix B, Drive Field Paper) were uploaded to the R2 bucket `bluefiles-assets` on Dec 4 as new objects, with the captain's approval, and are served from `files.bluefilesreport.com`. Merged with the captain's approval; merge commit `7480585`.
+- **PR #5** (https://github.com/Brinven/bluefilesreport/pull/5): interactive desk homepage. The homepage, appendix and Science Papers pages share one desk layout (`desk.css`, `desk.js`) with all 19 desk items from Chris. The desk stays scattered at every window size, and phones get a compact scattered collage. The report folder is shorter, with the stats, Scope, Notes and footer behind a "More details" fly-out. Vertical folder tabs sit on the right edge, top to bottom: Report, Science Papers, Appendix A, Appendix B. Clicking a tab swaps the paper in place and updates the hash, and the tabs stay real links for direct visitors and search engines.
+- **Open items for when Chris follows up:** the short description of the Drive Field Paper (currently a placeholder line); an original-source link for the McCluney thesis; matching the Science Papers page title to the "Science Papers" capitalization used on the tab and heading; and whether the sitemap.xml additions for the new pages should stay.
+
 ---
 
 ## Credits
